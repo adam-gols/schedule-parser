@@ -1,10 +1,9 @@
 # Setup
 
-> Replace this file during bootstrap with real setup steps for your stack.
-
 ## Prerequisites
 
-- `[Runtime — e.g. Node 22+, pnpm 9+]`
+- Node 22+
+- pnpm 9+ (`corepack enable` if needed)
 - **1Password Teams** access (invite from admin)
 - **1Password for Mac or Linux** (for mounted `.env`; Windows: see [secrets.md](./secrets.md#windows-and-op-run-fallback))
 - **1Password Cursor plugin** (Cursor Settings → Plugins)
@@ -14,21 +13,21 @@
 **Just cloned this repo?** Start with [joining-a-project.md](./joining-a-project.md) for the full checklist.
 
 ```bash
-git clone [REPO_URL]
-cd [PROJECT_NAME]
+git clone https://github.com/adam-gols/schedule-parser.git
+cd schedule-parser
 ```
 
 Then mount secrets **before** running the app (see next section).
 
 ## Mount 1Password Environment
 
-This project's Environment name is in **`docs/project-context.md` → Secrets** (typically `[PROJECT_NAME] Development`).
+This project's Environment name is in **`docs/project-context.md` → Secrets** (`schedule-scout Development`).
 
 ### Steps (Mac / Linux)
 
-1. Open **1Password** → **Environments** → Environment from `project-context.md`
+1. Open **1Password** → **Environments** → `schedule-scout Development`
 2. **Destinations** → **Local `.env` file**
-3. **Choose file path:** `[absolute-path-to-this-repo]/.env`
+3. **Choose file path:** `/Users/adambrzyski/Documents/schedule-parser/.env` (use your absolute clone path)
 4. **Mount .env file**
 5. Verify:
 
@@ -42,14 +41,22 @@ Do **not** copy `.env.example` to `.env` — that conflicts with the 1Password m
 ### After mount
 
 ```bash
-./scripts/dev    # starts the app
+./scripts/dev    # API on :3001, UI on :5173
 ./scripts/test   # runs tests
-./scripts/lint   # lint check
+./scripts/lint   # brand + eslint + prettier
 ```
 
 ## Environment variables
 
 See `.env.example` for variable names and descriptions (fake values only). Real values live in the **1Password Environment**.
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `APP_ENV` | yes | Application environment |
+| `APP_PORT` | no | API port (default `3001`) |
+| `DATABASE_PATH` | no | SQLite file path |
+
+Google Sheets and Airtable credentials are optional until sync integration is built.
 
 ## Troubleshooting
 
@@ -58,5 +65,6 @@ See `.env.example` for variable names and descriptions (fake values only). Real 
 | Scripts not executable | `chmod +x scripts/*` |
 | Missing `.env` | [joining-a-project.md](./joining-a-project.md) — mount Environment first |
 | Mount fails | Delete any existing plaintext `.env`; remount |
-| Vite restarts in a loop | Ignore `.env` in `vite.config.ts` `server.watch.ignored` |
+| Vite restarts in a loop | `.env` is ignored in `vite.config.ts` `server.watch.ignored` |
+| API unreachable from UI | Ensure `./scripts/dev` started both server and client |
 | Windows | [secrets.md → op run fallback](./secrets.md#windows-and-op-run-fallback) |

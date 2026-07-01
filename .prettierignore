@@ -1,0 +1,11 @@
+templates/
+.cursor/
+brand/
+docs/
+.github/
+pnpm-lock.yaml
+AGENTS.md
+AI_REPO_CONTEXT.md
+GETTING_STARTED.md
+CONTRIBUTING.md
+PROMPT.md

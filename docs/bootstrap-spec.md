@@ -6,23 +6,23 @@ Fill this in **before** scaffolding. Agents and humans use this as the source of
 
 | Field | Value |
 |-------|-------|
-| Project name | `[PROJECT_NAME]` |
-| Project type | `[ ] web-app` `[ ] api` `[ ] cli` `[ ] mobile` `[ ] monorepo` `[ ] library` |
-| Primary language | `[AI-selected — TypeScript / Python / Go / etc.]` |
-| Language rationale | `[One line — why this language fits]` |
-| License | `[MIT / Apache-2.0 / proprietary / other]` |
+| Project name | Schedule Scout |
+| Project type | `[x] web-app` `[ ] api` `[ ] cli` `[ ] mobile` `[ ] monorepo` `[ ] library` |
+| Primary language | TypeScript |
+| Language rationale | Web app with Google Sheets and Airtable integrations; strong Node SDKs and shared types between UI and sync API |
+| License | MIT |
 
 ## Repository
 
 | Field | Value |
 |-------|-------|
-| Project slug | `[my-app]` |
-| Local path | `~/Documents/[my-app]` |
+| Project slug | `schedule-parser` |
+| Local path | `~/Documents/schedule-parser` |
 | Git initialized | `yes` |
 | GitHub remote | `yes` (always) |
-| Remote URL | `[https://github.com/user/my-app]` |
+| Remote URL | `https://github.com/adam-gols/schedule-parser.git` |
 | Default branch | `main` |
-| Visibility | `[private/public]` |
+| Visibility | `public` |
 
 ## Stack choices
 
@@ -32,14 +32,14 @@ Pick **one per row** (mark with `[x]`). Delete unused rows in a copy if helpful.
 
 - [ ] None
 - [ ] Next.js (App Router)
-- [ ] Vite + React
+- [x] Vite + React
 - [ ] Vite + Vue
 - [ ] Other: `___`
 
 ### Backend (skip if none)
 
 - [ ] None (static / frontend-only)
-- [ ] Node — Fastify
+- [x] Node — Fastify
 - [ ] Node — Express
 - [ ] Python — FastAPI
 - [ ] Python — Django
@@ -50,13 +50,13 @@ Pick **one per row** (mark with `[x]`). Delete unused rows in a copy if helpful.
 
 - [ ] None
 - [ ] PostgreSQL
-- [ ] SQLite
+- [x] SQLite
 - [ ] MongoDB
-- [ ] ORM/query layer: `[Prisma / Drizzle / SQLAlchemy / none]`
+- [ ] ORM/query layer: `Drizzle`
 
 ### Auth (skip if none)
 
-- [ ] None for now
+- [x] None for now
 - [ ] Clerk
 - [ ] Auth0
 - [ ] Custom JWT/session
@@ -66,16 +66,16 @@ Pick **one per row** (mark with `[x]`). Delete unused rows in a copy if helpful.
 
 | Layer | Choice |
 |-------|--------|
-| Unit/integration | `[Vitest / Jest / pytest / go test / other]` |
-| E2E (optional) | `[Playwright / Cypress / none]` |
+| Unit/integration | Vitest |
+| E2E (optional) | none |
 
 ### Tooling
 
 | Tool | Choice |
 |------|--------|
-| Package manager | `[pnpm / npm / yarn / pip / poetry / go mod]` |
-| Lint | `[ESLint / Ruff / golangci-lint / none]` |
-| Format | `[Prettier / Black / gofmt / none]` |
+| Package manager | pnpm |
+| Lint | ESLint |
+| Format | Prettier |
 
 ## Non-negotiables
 

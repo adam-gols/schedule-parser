@@ -1,25 +1,25 @@
 ---
-description: Project-specific stack and conventions — fill in after bootstrap
+description: Project-specific stack and conventions — Schedule Scout
 alwaysApply: true
 ---
 
 # Project-specific
 
-> Edit this file after bootstrap with your actual stack, paths, and naming rules.
-
 ## Stack
 
-- Project: `[PROJECT_NAME]`
-- Language: `[TBD]`
-- Framework: `[TBD]`
+- Project: Schedule Scout
+- Language: TypeScript (Node 22)
+- Framework: Vite + React (client), Fastify (server), Drizzle + SQLite (data)
 
 ## Paths
 
-- Source: `[TBD — e.g. src/]`
-- Tests: `[TBD — e.g. co-located *.test.ts]`
+- Source: `src/client/`, `src/server/`, `src/shared/`
+- Tests: co-located `*.test.ts` under `src/server/`
 
 ## Conventions
 
-- `[Add naming, import, or API patterns once chosen]`
-
-Until filled in, follow choices in `docs/bootstrap-spec.md` and `docs/project-context.md`.
+- ESM throughout (`"type": "module"`); server imports use `.js` extensions in TypeScript sources
+- Shared API types live in `src/shared/`
+- Brand assets only from `brand/`; use `Logo` component and `src/client/styles/brand.css`
+- Env vars via `process.env` in server `config.ts`; never hardcode secrets
+- API routes prefixed with `/api`; health at `/health`
