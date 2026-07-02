@@ -60,11 +60,11 @@
 
 | Field | Value |
 |-------|-------|
-| Project slug | `schedule-parser` |
-| Local path | `~/Documents/schedule-parser` |
+| Project slug | `schedule-scout` |
+| Local path | `~/Documents/schedule-scout` |
 | Git initialized | `yes` |
 | GitHub remote | `yes` |
-| Remote URL | `https://github.com/adam-gols/schedule-parser.git` |
+| Remote URL | `https://github.com/adam-gols/schedule-scout.git` |
 | Default branch | `main` |
 | Visibility | `public` |
 
@@ -98,6 +98,10 @@
 | `APP_ENV` | yes | Application environment |
 | `APP_PORT` | no | API listen port (default 3001) |
 | `DATABASE_PATH` | no | SQLite database file path |
+| `AIRTABLE_API_KEY` | yes (for sync) | Airtable personal access token |
+| `AIRTABLE_BASE_ID` | yes (for sync) | Target Airtable base ID |
+| `AIRTABLE_TABLE_NAME` | yes (for sync) | Schedule table name (exact field names) |
+| `KAHUNA_TENANT_NAME` | no | Kahuna tenant lookup (default `Kahuna Events`) |
 
 See `.env.example` for fake values.
 
@@ -106,7 +110,8 @@ See `.env.example` for fake values.
 | Service | Purpose | Env vars | Docs |
 |---------|---------|----------|------|
 | Google Sheets | Schedule source — read game rows by game ID | `GOOGLE_*` (planned) | TBD |
-| Airtable | Destination — upsert game schedule data | `AIRTABLE_*` (planned) | TBD |
+| Kahuna Events | Schedule source — competition matches API | `KAHUNA_TENANT_NAME` (optional) | [kahuna-events-api.md](./integrations/kahuna-events-api.md) |
+| Airtable | Destination — upsert game schedule data | `AIRTABLE_*` | [kahuna-airtable-mapping.md](./integrations/kahuna-airtable-mapping.md) |
 
 ## Data model (high level)
 

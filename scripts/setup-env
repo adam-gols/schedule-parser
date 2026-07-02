@@ -30,7 +30,7 @@ fi
 echo "Expected mount path:   $MOUNT_PATH"
 echo ""
 
-if [[ ! -f "$ENV_FILE" ]]; then
+if [[ ! -e "$ENV_FILE" ]]; then
   echo "No .env found at project root."
   echo ""
   echo "Mount your 1Password Environment:"

@@ -16,11 +16,11 @@ Fill this in **before** scaffolding. Agents and humans use this as the source of
 
 | Field | Value |
 |-------|-------|
-| Project slug | `schedule-parser` |
-| Local path | `~/Documents/schedule-parser` |
+| Project slug | `schedule-scout` |
+| Local path | `~/Documents/schedule-scout` |
 | Git initialized | `yes` |
 | GitHub remote | `yes` (always) |
-| Remote URL | `https://github.com/adam-gols/schedule-parser.git` |
+| Remote URL | `https://github.com/adam-gols/schedule-scout.git` |
 | Default branch | `main` |
 | Visibility | `public` |
 

@@ -11,8 +11,8 @@ UI that takes in a variety of schedule formats (API, Google Sheet, Excel sheet, 
 3. Clone and enter the repo:
 
 ```bash
-git clone https://github.com/adam-gols/schedule-parser.git
-cd schedule-parser
+git clone https://github.com/adam-gols/schedule-scout.git
+cd schedule-scout
 ```
 
 4. Open **`docs/project-context.md` → Secrets** for the Environment name

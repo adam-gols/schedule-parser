@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import type { HealthResponse, SheetSource } from '@shared/types';
 import { Logo } from './components/Logo';
+import { SyncWizard } from './components/SyncWizard';
 import './App.css';
 
 type FormState = {
@@ -26,22 +27,35 @@ export function App() {
     setLoading(true);
     setError(null);
 
-    try {
-      const [healthRes, sourcesRes] = await Promise.all([fetch('/health'), fetch('/api/sources')]);
+    const maxAttempts = 5;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        const [healthRes, sourcesRes] = await Promise.all([
+          fetch('/health'),
+          fetch('/api/sources'),
+        ]);
 
-      if (!healthRes.ok) {
-        throw new Error('API health check failed');
+        if (!healthRes.ok) {
+          throw new Error('API health check failed');
+        }
+
+        setHealth(await healthRes.json());
+
+        if (sourcesRes.ok) {
+          setSources(await sourcesRes.json());
+        }
+
+        setLoading(false);
+        return;
+      } catch (loadError) {
+        if (attempt < maxAttempts) {
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+          continue;
+        }
+
+        setError(loadError instanceof Error ? loadError.message : 'Failed to load data');
+        setLoading(false);
       }
-
-      setHealth(await healthRes.json());
-
-      if (sourcesRes.ok) {
-        setSources(await sourcesRes.json());
-      }
-    } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : 'Failed to load data');
-    } finally {
-      setLoading(false);
     }
   }
 
@@ -81,12 +95,20 @@ export function App() {
 
       <main className="main">
         <p className="muted">
-          Connect Google Sheets, watch game rows by game ID, and sync updates to Airtable on a
-          cadence.
+          Upload competition schedules to Airtable from Kahuna Events and other sources.
         </p>
 
         {loading ? <p className="muted">Loading…</p> : null}
-        {error ? <p className="error">{error}</p> : null}
+        {error ? (
+          <p className="error">
+            {error}{' '}
+            <button type="button" className="link-button" onClick={() => void loadData()}>
+              Retry
+            </button>
+          </p>
+        ) : null}
+
+        <SyncWizard />
 
         <section className="card">
           <h2>Connected sources</h2>

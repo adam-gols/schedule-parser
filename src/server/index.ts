@@ -3,6 +3,7 @@ import cors from '@fastify/cors';
 import { loadConfig } from './config.js';
 import { createDb } from './db/index.js';
 import { registerSourceRoutes } from './routes/sources.js';
+import { registerSyncRoutes } from './routes/sync.js';
 
 export async function buildApp() {
   const config = loadConfig();
@@ -21,6 +22,7 @@ export async function buildApp() {
   }));
 
   await registerSourceRoutes(app, db);
+  await registerSyncRoutes(app, config);
 
   return { app, config };
 }
