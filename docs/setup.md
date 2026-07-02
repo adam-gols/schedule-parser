@@ -13,8 +13,8 @@
 **Just cloned this repo?** Start with [joining-a-project.md](./joining-a-project.md) for the full checklist.
 
 ```bash
-git clone https://github.com/adam-gols/schedule-parser.git
-cd schedule-parser
+git clone https://github.com/adam-gols/schedule-scout.git
+cd schedule-scout
 ```
 
 Then mount secrets **before** running the app (see next section).
@@ -27,7 +27,7 @@ This project's Environment name is in **`docs/project-context.md` → Secrets** 
 
 1. Open **1Password** → **Environments** → `schedule-scout Development`
 2. **Destinations** → **Local `.env` file**
-3. **Choose file path:** `/Users/adambrzyski/Documents/schedule-parser/.env` (use your absolute clone path)
+3. **Choose file path:** `/Users/adambrzyski/Documents/schedule-scout/.env` (use your absolute clone path)
 4. **Mount .env file**
 5. Verify:
 
@@ -56,7 +56,7 @@ See `.env.example` for variable names and descriptions (fake values only). Real 
 | `APP_PORT` | no | API port (default `3001`) |
 | `DATABASE_PATH` | no | SQLite file path |
 
-Google Sheets and Airtable credentials are optional until sync integration is built.
+Google Sheets credentials are optional. **Airtable credentials are required** for Kahuna → Airtable sync (`AIRTABLE_API_KEY`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE_NAME`).
 
 ## Troubleshooting
 

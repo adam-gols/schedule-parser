@@ -37,6 +37,9 @@ Future sync workers will poll Google Sheets by game ID and upsert rows into Airt
 | GET | `/health` | Liveness check |
 | GET | `/api/sources` | List configured Google Sheet sources |
 | POST | `/api/sources` | Register a sheet source |
+| GET | `/api/sync/providers` | List upload sources (Kahuna Events, etc.) |
+| GET | `/api/kahuna/competitions` | List Kahuna competitions for the configured tenant |
+| POST | `/api/kahuna/sync` | Sync a competition's matches to Airtable |
 
 ## Data model
 
